@@ -19,16 +19,14 @@ export interface Content {
     menu: string;
   };
   hero: {
-    eyebrow: string;
+    available: string;
+    location: string;
     headline: string;
+    intro: string;
+    proof: string;
     supporting: string;
-    proofsLabel: string;
-    proofs: { value: string; label: string }[];
-    cta: string;
+    resume: string;
     contactLink: string;
-    visualTitle: string;
-    practiceTitle: string;
-    practicePoints: string[];
   };
   work: {
     title: string;
@@ -124,7 +122,7 @@ export interface Content {
 
 export const en: Content = {
   metadata: {
-    title: 'EGOR.EXE — Egor Matafonov | IT Support & PC Hardware',
+    title: 'Egor Matafonov | IT Support & PC Hardware',
     description: 'Egor Matafonov, IT Support & PC Hardware. Information systems and programming graduate with hands-on PC assembly and equipment inventory experience.',
     projectTitleSuffix: 'Project case by Egor Matafonov',
     projectOverviewSuffix: 'Project overview by Egor Matafonov',
@@ -137,24 +135,18 @@ export const en: Content = {
     siteHome: 'Egor Matafonov, home', socialLinks: 'Social links', skipToContent: 'Skip to content', menu: 'Menu',
   },
   hero: {
-    eyebrow: 'Egor Matafonov · open to IT support and PC hardware roles',
+    available: 'Open to work',
+    location: 'Yekaterinburg or remote',
     headline: 'IT Support & PC Hardware',
-    supporting: 'Hands-on experience assembling and servicing classroom PCs. Worked with 1C databases and Windows Server. Graduated in information systems and programming in 2026.',
-    proofsLabel: 'Key facts',
-    proofs: [
-      { value: '50+', label: 'PCs assembled and reassembled' },
-      { value: 'EETC · 2026', label: 'information systems and programming' },
-      { value: '1C / Windows Server', label: 'practical work at the training center' },
-    ],
-    cta: 'See technical experience',
-    contactLink: 'Contact me',
-    visualTitle: 'Hands-on experience',
-    practiceTitle: 'PCs, components and equipment inventory',
-    practicePoints: ['PC assembly and rebuilding', 'Power supply repairs and fan maintenance', 'Classroom equipment inventory'],
+    intro: 'I assembled and rebuilt ',
+    proof: 'more than 50 computers',
+    supporting: ' at Potencial Training Center. I serviced classroom PCs and kept track of equipment.',
+    resume: 'Resume PDF',
+    contactLink: 'Email me',
   },
   work: {
     title: 'Software projects',
-    subtitle: 'Personal software projects shown alongside hands-on computer hardware experience.',
+    subtitle: 'I built these projects with the help of AI agents. TaskFocus was my diploma project.',
     viewCase: 'Project case',
     viewOverview: 'Project overview',
     repository: 'Source code',
@@ -283,7 +275,7 @@ export const en: Content = {
 
 export const ru: Content = {
   metadata: {
-    title: 'EGOR.EXE — Егор Матафонов | техническая поддержка и оборудование',
+    title: 'Егор Матафонов | техническая поддержка и оборудование',
     description: 'Егор Матафонов: ищу работу в техподдержке. Окончил колледж по специальности «Информационные системы и программирование». Собрал и пересобрал более 50 компьютеров.',
     projectTitleSuffix: 'Кейс проекта Егора Матафонова',
     projectOverviewSuffix: 'Обзор проекта Егора Матафонова',
@@ -296,24 +288,18 @@ export const ru: Content = {
     siteHome: 'Егор Матафонов, главная', socialLinks: 'Ссылки на профили', skipToContent: 'Перейти к содержимому', menu: 'Меню',
   },
   hero: {
-    eyebrow: 'Егор Матафонов · открыт к работе с компьютерной техникой',
-    headline: 'Техническая поддержка и компьютерное оборудование',
-    supporting: 'Собирал и обслуживал компьютеры в учебных аудиториях. В 2026 году окончил ЕЭТК по специальности «Информационные системы и программирование».',
-    proofsLabel: 'Ключевые факты',
-    proofs: [
-      { value: '50+', label: 'собранных и пересобранных ПК' },
-      { value: 'ЕЭТК · 2026', label: 'среднее профессиональное образование' },
-      { value: '1С / Windows Server', label: 'практика в учебном центре' },
-    ],
-    cta: 'Технический опыт',
-    contactLink: 'Написать',
-    visualTitle: 'Практика с техникой',
-    practiceTitle: 'Компьютеры, комплектующие и учёт оборудования',
-    practicePoints: ['Сборка и пересборка ПК', 'Ремонт блоков питания и обслуживание вентиляторов', 'Инвентаризация техники в учебных аудиториях'],
+    available: 'Ищу работу',
+    location: 'Екатеринбург и удалённо',
+    headline: 'Техническая поддержка и обслуживание ПК',
+    intro: 'Собрал и пересобрал ',
+    proof: 'более 50 компьютеров',
+    supporting: ' в учебном центре «Потенциал». Обслуживал технику в аудиториях и вёл её учёт.',
+    resume: 'Резюме PDF',
+    contactLink: 'Написать мне',
   },
   work: {
     title: 'Программные проекты',
-    subtitle: 'Личные программные проекты дополняют практический опыт работы с компьютерной техникой.',
+    subtitle: 'Эти приложения я разрабатывал с помощью ИИ-агентов. TaskFocus — мой дипломный проект.',
     viewCase: 'Кейс проекта',
     viewOverview: 'Обзор проекта',
     repository: 'Исходный код',

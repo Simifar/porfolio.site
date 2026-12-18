@@ -120,7 +120,10 @@ export function Navbar() {
   return (
     <header ref={header} className="site-header">
       <div className="site-header__inner">
-        <Link to="/" aria-label={t.nav.siteHome} className="site-brand"><span className="brand-block" aria-hidden="true">E</span><span>EGOR<span className="brand-extension">.EXE</span></span></Link>
+        <Link to="/" aria-label={t.nav.siteHome} className="site-brand" onClick={() => setMenuOpen(false)}>
+          <img src={import.meta.env.BASE_URL + 'favicon.svg'} width="37" height="32" alt="" />
+          <span>{t.nav.brand}</span>
+        </Link>
         <button
           ref={menuButton}
           type="button"
@@ -146,8 +149,8 @@ export function Navbar() {
         </nav>
         <div className="site-actions">
           <CommandMenuTrigger />
-          <ThemeToggle />
           <LanguageToggle />
+          <ThemeToggle />
         </div>
       </div>
     </header>

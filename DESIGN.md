@@ -1,26 +1,19 @@
-# EGOR.EXE — Tech Arena
+# Egor Matafonov · portfolio
 
-A bilingual portfolio for Egor Matafonov’s work in IT support and PC hardware. Egor’s name and specialization lead the first screen. The yellow action opens his experience. The two panels under the profile facts lead to his software projects and interactive workshop.
+## Reading order
 
-The lobby takes cues from the oversized title lettering, stage lighting, raised controls and selection feedback of Brawl Stars. The stage, terrain, figure and equipment illustrations are original. The character display is a way to present Relay, the workshop mascot. The work cards show screenshots of Egor’s own projects. [Visual reference](https://supercell.com/brawlstars/en/)
+The first screen introduces Egor, the role he is seeking, where he can work, and the number of computers he assembled and rebuilt. The two actions download the localized resume and open the email client. Give practical work at Potencial priority over the software projects.
 
-## Motion
+The navigation follows the document order. Experience includes a short education entry. Skills distinguish hands-on work, practical exposure and current study. Keep the work with 1C databases and Windows Server separate from the study of Windows, Linux and virtualization. Describe AI assistance in the projects section. The detailed product decisions and the interactive five-task demo belong on the case pages.
 
-Relay lands with a short squash and rebound. Each turn keeps the current image visible while the next angle decodes, then settles into the new view. The selected item in the skills inventory or on the workshop map pops into its preview. The project title and screenshot travel from the card into the corresponding case when the browser supports View Transitions.
+## Visual system
 
-Motion is brief and serves the selected action. The interface honors reduced motion. Names, descriptions and controls work with direct links, the keyboard or touch in either theme and language.
+Use IBM Plex Sans for headings and body copy, with IBM Plex Mono for keyboard hints and compact metadata. The light palette combines #fafbfd, #142035 and #1b52bc. The dark palette combines #101928, #f2f6ff and #8fbaff. Keep primary content within 1180px, separate sections with fine rules, and reserve filled emphasis for the resume action.
 
-## Media
+The vector PC drawing is decorative. At widths up to 850px, prioritize the role and contact actions and use a single reading column. Collapse the desktop navigation at 1023px. The project list features TaskFocus, followed by MindTrack and CortexMap. Use real application screenshots on the website. Keep the social covers and their own alt text for link previews.
 
-Relay is modelled in Blender and rendered from eight fixed positions. The first view loads with the lobby. Buttons and horizontal swipes change the angle. The downloadable GLB contains the geometry and materials. To regenerate the assets with Blender 4.3+ and ImageMagick installed, run the following commands from the repository root.
+## Interaction and checks
 
-```sh
-blender -b -t 3 --python-exit-code 1 -P scripts/art/build-relay.py
-node scripts/generate-social-image.mjs
-```
+Preserve RU and EN URLs, stored language and color choices, reduced motion, keyboard navigation, skip links, the command menu, and clipboard feedback. The previous workshop link now opens Skills. The previous profile and milestones links open the introduction. Retain the former Relay files for direct links. Commit 4cea731 contains the full earlier experience.
 
-## Screenshots
-
-- [Desktop portfolio](docs/screenshots/brawl-lobby/desktop.webp)
-- [Phone portfolio](docs/screenshots/brawl-lobby/phone.webp)
-- [Workshop map](docs/screenshots/brawl-lobby/workshop.webp)
+Check home, case, and static routes in both languages and both themes. Verify the PDFs after running the asset generator. Keep the Pages prefix /porfolio.site/ in production builds. See README.md for verification commands.

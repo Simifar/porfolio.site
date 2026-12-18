@@ -84,8 +84,8 @@ export const projects: Project[] = [
       ru: 'Планировщик с разделом «Входящие» и диапазонами дат',
     },
     cardFocus: {
-      en: 'A diploma project implemented as a working task-planning app.',
-      ru: 'Дипломный проект, реализованный как приложение для планирования задач.',
+      en: 'Today view with a five-task plan and a suggested next task.',
+      ru: 'Раздел «Сегодня» с планом из пяти задач и подсказкой, за что взяться дальше.',
     },
     cardRole: {
       en: 'Solo software project · design and implementation',
@@ -255,13 +255,6 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: '/projects/taskfocus-today.png',
-        alt: { en: 'TaskFocus Today dashboard with a five-task plan and a suggested next task.', ru: 'Раздел «Сегодня» TaskFocus с планом из пяти задач и рекомендацией следующей задачи.' },
-        caption: { en: 'Today · real signed-in dashboard screenshot', ru: '«Сегодня» · реальный скриншот планировщика после входа' },
-        width: 1919,
-        height: 1079,
-      },
-      {
         src: '/projects/taskfocus-inbox.png',
         alt: { en: 'TaskFocus Inbox with quick capture and unscheduled tasks.', ru: 'Раздел «Входящие» в TaskFocus с быстрым добавлением и задачами без даты.' },
         caption: { en: 'Inbox · capture before scheduling', ru: '«Входящие» · запись до планирования' },
@@ -294,8 +287,8 @@ export const projects: Project[] = [
       ru: 'Приложение для самонаблюдения с опросниками',
     },
     cardFocus: {
-      en: 'No account. Answers stay in browser storage.',
-      ru: 'Без аккаунта. Ответы хранятся в браузере.',
+      en: 'WHO-5 results with sample answers. The score is not a diagnosis.',
+      ru: 'Результат WHO-5 на примере демонстрационных ответов. Баллы опросника не являются диагнозом.',
     },
     cardRole: {
       en: 'Solo software project · browser storage and implementation',
@@ -454,21 +447,6 @@ export const projects: Project[] = [
       width: 1600,
       height: 900,
     },
-    gallery: [
-      {
-        src: '/projects/mindtrack-result.png',
-        alt: {
-          en: 'MindTrack WHO-5 result screen with demonstration answers, method-specific interpretation and a non-diagnostic notice.',
-          ru: 'Экран результата WHO-5 в MindTrack с демонстрационными ответами, пояснением по методике и пометкой, что это не диагноз.',
-        },
-        caption: {
-          en: 'WHO-5 result · demonstration answers entered in the real app',
-          ru: 'Результат WHO-5 · демонстрационные ответы в настоящем приложении',
-        },
-        width: 1440,
-        height: 1000,
-      },
-    ],
   },
   {
     slug: 'cortexmap',

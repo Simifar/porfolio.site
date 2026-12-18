@@ -14,5 +14,6 @@ await import('./generate-case-pages.mjs');
 
 // Stable local font URL for the readable static case pages.
 await mkdir(resolve(outputDirectory, 'fonts'), { recursive: true });
-await copyFile(resolve('src/assets/fonts/rubik-one.woff2'), resolve(outputDirectory, 'fonts/rubik-one.woff2'));
-await copyFile(resolve('src/assets/fonts/OFL-Rubik-One.txt'), resolve(outputDirectory, 'fonts/OFL-Rubik-One.txt'));
+for (const filename of ['ibm-plex-sans-latin.woff2', 'ibm-plex-sans-cyrillic.woff2', 'OFL-IBM-Plex-Sans.txt']) {
+  await copyFile(resolve('src/assets/fonts', filename), resolve(outputDirectory, 'fonts', filename));
+}

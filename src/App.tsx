@@ -1,14 +1,11 @@
 import { HashRouter, Routes, Route, useLocation } from 'react-router';
-import { lazy, startTransition, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { AppProvider, useApp } from './lib/context';
 import { useScrollReveal } from './lib/motion';
 import { projects } from './content/projects';
 import { Navbar, ScrollProgress } from './components/Navigation';
 import Hero from './components/Hero';
-import Inventory from './components/world/Inventory';
-import Workstation from './components/world/Workstation';
-import Highlights from './components/world/Highlights';
-import { Experience, SelectedWork, About, Contact, Footer } from './components/Sections';
+import { Experience, SelectedWork, Skills, Contact, Footer } from './components/Sections';
 import CaseStudy from './components/CaseStudy';
 import NotFound from './components/NotFound';
 import { ToastRegion } from './components/Toast';
@@ -48,7 +45,7 @@ function PageMetadata() {
     document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', socialVisual
       ? `https://simifar.github.io/porfolio.site/${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}`
-      : 'https://simifar.github.io/porfolio.site/og-image.png?v=egor-lobby-1');
+      : 'https://simifar.github.io/porfolio.site/og-image.png?v=engineering-1');
     document.querySelector<HTMLMetaElement>('meta[property="og:image:width"]')?.setAttribute('content', String(socialVisual?.width ?? 1200));
     document.querySelector<HTMLMetaElement>('meta[property="og:image:height"]')?.setAttribute('content', String(socialVisual?.height ?? 630));
     document.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.setAttribute('content', project ? 'article' : 'website');
@@ -57,7 +54,7 @@ function PageMetadata() {
     document.querySelector<HTMLMetaElement>('meta[name="twitter:image:alt"]')?.setAttribute('content', socialVisual?.alt[lang] ?? t.metadata.socialImageAlt);
     document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]')?.setAttribute('content', socialVisual
       ? `https://simifar.github.io/porfolio.site/${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}`
-      : 'https://simifar.github.io/porfolio.site/og-image.png?v=egor-lobby-1');
+      : 'https://simifar.github.io/porfolio.site/og-image.png?v=engineering-1');
   }, [lang, pathname, t]);
 
   return null;
@@ -67,9 +64,12 @@ function ScrollReset() {
   const { pathname, search, key } = useLocation();
 
   useEffect(() => {
-    const section = pathname === '/' ? new URLSearchParams(search).get('section') : null;
+    const target = pathname === '/' ? new URLSearchParams(search).get('section') : null;
+    // Bookmarks from the arcade version still reach the corresponding content.
+    const section = target === 'workstation' ? 'inventory'
+      : target === 'about' || target === 'highlights' ? 'hero' : target;
     const frame = window.requestAnimationFrame(() => {
-      if (section && ['experience', 'work', 'about', 'contact', 'inventory', 'workstation', 'highlights'].includes(section)) {
+      if (section && ['hero', 'experience', 'work', 'contact', 'inventory'].includes(section)) {
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' });
       } else {
@@ -94,25 +94,6 @@ function RevealController() {
 
 function HomePage() {
   const { t } = useApp();
-  const { search } = useLocation();
-  const hasSectionTarget = new URLSearchParams(search).has('section');
-  const [bodyReady, setBodyReady] = useState(hasSectionTarget);
-  const showBody = bodyReady || hasSectionTarget;
-
-  useEffect(() => {
-    if (bodyReady) return;
-    // Give the lobby a paint before mounting the detailed portfolio and map.
-    // Section links still mount their target synchronously for ScrollReset.
-    let nextPaint = 0;
-    const firstPaint = requestAnimationFrame(() => {
-      nextPaint = requestAnimationFrame(() => startTransition(() => setBodyReady(true)));
-    });
-    return () => {
-      cancelAnimationFrame(firstPaint);
-      cancelAnimationFrame(nextPaint);
-    };
-  }, [bodyReady]);
-
   return (
     <>
       <ScrollProgress />
@@ -131,17 +112,12 @@ function HomePage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        {showBody && <>
-          <About />
-          <Inventory />
-          <Experience />
-          <SelectedWork />
-          <Workstation />
-          <Highlights />
-          <Contact />
-        </>}
+        <Experience />
+        <Skills />
+        <SelectedWork />
+        <Contact />
       </main>
-      {showBody && <Footer />}
+      <Footer />
     </>
   );
 }
