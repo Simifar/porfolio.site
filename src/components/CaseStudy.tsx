@@ -71,8 +71,8 @@ export default function CaseStudy() {
         </TransitionLink>
         <div className="case-toolbar__controls">
           <CommandMenuTrigger />
-          <ThemeToggle />
           <LanguageToggle />
+          <ThemeToggle />
         </div>
       </div>
 
@@ -112,21 +112,18 @@ export default function CaseStudy() {
 
             {project.visual && (
               <figure className="case-visual">
-                {project.visual.kind === 'concept' && (
-                  <p className="case-visual__disclosure">{project.visual.caption[lang]}</p>
-                )}
                 <a
-                  href={import.meta.env.BASE_URL + project.visual.src.replace(/^\/+/, '')}
+                  href={import.meta.env.BASE_URL + project.cardScreenshot.src}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`case-visual__frame case-image-link${project.visual.kind === 'cover' ? ' portfolio-cover' : ''}`}
                   aria-label={`${t.caseStudy.fullImage}: ${project.name}`}
                 >
                   <img
-                    src={import.meta.env.BASE_URL + project.visual.src.replace(/^\/+/, '')}
-                    alt={project.visual.alt[lang]}
-                    width={project.visual.width}
-                    height={project.visual.height}
+                    src={import.meta.env.BASE_URL + project.cardScreenshot.src}
+                    alt={project.cardScreenshot.alt[lang]}
+                    width={project.cardScreenshot.width}
+                    height={project.cardScreenshot.height}
                     loading="eager"
                     decoding="async"
                     className="case-visual__image"
@@ -135,7 +132,6 @@ export default function CaseStudy() {
                 </a>
                 <figcaption className="case-visual__caption">
                   <p className="case-visual__focus">{project.cardFocus[lang]}</p>
-                  {project.visual.kind !== 'concept' && <p className="case-visual__note">{project.visual.caption[lang]}</p>}
                 </figcaption>
               </figure>
             )}

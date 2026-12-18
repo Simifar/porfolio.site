@@ -71,8 +71,9 @@ function renderCase(project, lang) {
   const description = project.description[lang];
   const image = project.visual;
   const socialVisual = image?.kind === 'concept' ? undefined : image;
-  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=egor-lobby-1`;
-  const visual = image ? `<figure class="preview-visual${image.kind === 'cover' ? ' preview-visual--cover' : ''}">${image.kind === 'concept' ? `<figcaption class="preview-disclosure">${escape(image.caption[lang])}</figcaption>` : ''}<img src="${escape(asset(image))}" alt="${escape(image.alt[lang])}" width="${image.width}" height="${image.height}" fetchpriority="high">${image.kind !== 'concept' ? `<figcaption>${escape(image.caption[lang])}</figcaption>` : ''}</figure>` : '';
+  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=engineering-1`;
+  const shot = project.cardScreenshot;
+  const visual = `<figure class="preview-visual"><a href="${escape(asset(shot))}" target="_blank" rel="noopener noreferrer"><img src="${escape(asset(shot))}" alt="${escape(shot.alt[lang])}" width="${shot.width}" height="${shot.height}" fetchpriority="high"></a><figcaption>${escape(project.cardFocus[lang])}</figcaption></figure>`;
   const gallery = project.gallery ? `<section class="preview-gallery" aria-label="${escape(l.gallery)}">${project.gallery.map(image => `<figure><img src="${escape(asset(image))}" alt="${escape(image.alt[lang])}" width="${image.width}" height="${image.height}" loading="lazy"><figcaption>${escape(image.caption[lang])}</figcaption></figure>`).join('')}</section>` : '';
   const study = project.caseStudy;
   const details = study ? [
@@ -101,9 +102,9 @@ function renderCase(project, lang) {
 <meta property="og:type" content="article"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${caseUrl}">
 <meta property="og:image" content="${socialImage}"><meta property="og:image:width" content="${socialVisual?.width ?? 1200}"><meta property="og:image:height" content="${socialVisual?.height ?? 630}"><meta property="og:image:alt" content="${escape(socialVisual?.alt[lang] ?? 'Egor Matafonov IT Support & PC Hardware portfolio')}"><meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${socialImage}">
-<script>try{document.documentElement.className=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}</script>
+<script>try{document.documentElement.className=(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'dark':'light'}catch{}</script>
 </head><body>
-<header class="preview-header"><div class="shell"><a href="${homeUrl}">${escape(l.home)} / Egor Matafonov</a><nav aria-label="${lang === 'ru' ? 'Навигация' : 'Navigation'}"><a href="mailto:Matafonovegor2@gmail.com">${escape(l.email)} · Matafonovegor2@gmail.com</a><a href="https://t.me/legionanstek" target="_blank" rel="noopener noreferrer">${escape(l.telegram)} · @legionanstek</a><a href="${alternateUrl}">${escape(l.alternate)}</a><button type="button" id="theme-switch">${escape(l.theme)}</button></nav></div></header>
+<header class="preview-header"><div class="shell"><a href="${base}?lang=${lang}#/?section=work">←&nbsp; ${lang === "ru" ? "Назад<span class=preview-back-long>&nbsp;к проектам</span>" : "Back<span class=preview-back-long>&nbsp;to projects</span>"}</a><nav aria-label="${lang === 'ru' ? 'Навигация' : 'Navigation'}"><a href="${alternateUrl}">${escape(l.alternate)}</a><button type="button" id="theme-switch">${escape(l.theme)}</button></nav></div></header>
 <main class="shell"><div class="preview-hero"><p class="preview-kicker">${escape(pageType)} · ${escape(project.category[lang])}</p><h1>${escape(project.name)}</h1><p class="preview-intro">${escape(description)}</p><div class="preview-links"><a href="${appUrl}" id="interactive-case">${escape(openLabel)} ↗</a><a href="${escape(project.github)}">${escape(l.source)} ↗</a>${project.live ? `<a href="${escape(project.live)}">${escape(project.slug === 'cortexmap' ? l.catalog : l.live)} ↗</a>` : ''}</div></div>
 ${visual}${details}${cta}</main>
 <footer class="preview-footer"><div class="shell">© Egor Matafonov · <a href="${homeUrl}">${escape(l.home)}</a></div></footer>

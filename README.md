@@ -1,4 +1,4 @@
-# EGOR.EXE — Tech Arena
+# Egor Matafonov · IT support and PC hardware
 
 Personal portfolio for my move into **IT Support & PC Hardware**. It brings together my vocational education, hands-on computer equipment experience, and software projects in one bilingual (English and Russian) site.
 
@@ -8,7 +8,7 @@ The site documents my work assembling and reassembling more than 50 computers an
 
 ## Design
 
-Tech Arena presents Egor’s portfolio as an arcade lobby. The name and field of work lead the page. Quick links open his experience, projects and interactive workshop. Relay is the original workshop mascot with eight rendered angles and a downloadable GLB. Short animations accompany its arrival, turns and equipment selections.
+The home page puts practical experience first. Its five sections cover the introduction, experience and education, skills grouped by level of practice, personal projects, and contacts. The PC illustration is an original SVG. Both color schemes use local IBM Plex fonts.
 
 ## What is here
 
@@ -64,11 +64,9 @@ End-to-end tests use Playwright and cover navigation, project pages, language an
 - `src/content/projects.ts` - project descriptions and case-study content.
 - `src/content/i18n.ts` - interface copy in English and Russian.
 - `src/components/` - site sections, navigation and project views.
-- `src/components/arena/` - Relay turntable and selectable workshop map.
-- `src/components/world/` - factual loadout filtering, tech lab and milestones.
-- `src/content/world.ts` - bilingual world UI and factual skill classifications.
-- `src/styles/arena.css` - light/dark tokens, arcade components and responsive rules.
-- `docs/screenshots/arena/` - screenshots of the first Tech Arena release.
+- `src/content/skills.ts` - skill groups in English and Russian.
+- `src/index.css` and `public/case-preview.css` - the app and static case styles.
+- `public/pc.svg` and `public/favicon.svg` - PC drawing and EM mark.
 - `DESIGN.md` - current design direction, data integrity and accessibility decisions.
 - `scripts/generate-case-pages.mjs` - static bilingual project-page generator.
 - `public/projects/` - project screenshots used by the site.
@@ -77,9 +75,9 @@ End-to-end tests use Playwright and cover navigation, project pages, language an
 
 Install the test browser once with `npx playwright install --with-deps chromium`. Run `npm run lighthouse` for the repository's configured budgets. If Chromium is already installed, `CHROME_PATH=/path/to/chrome` selects it for Playwright and asset generators; Lighthouse also honors this variable.
 
-The E2E suite includes axe checks, all case routes, static cases, real PDF responses, inventory keyboard/tap selection, workstation context, responsive EN/RU themes, reduced motion, clipboard and console errors.
+The E2E suite includes axe checks, all case routes, static cases, real PDF responses, legacy section links, skill groups, above-the-fold actions, responsive EN/RU themes, reduced motion, clipboard and console errors.
 
-The [7 November UI audit](docs/UI-AUDIT-2026-11-07.md) records reproducible findings, fixes, the 49-test result, Lighthouse scores and updated desktop/phone/tablet screenshots.
+The earlier arcade version is preserved at commit `4cea731`. The [7 November UI audit](docs/UI-AUDIT-2026-11-07.md) records reproducible findings, fixes, the 49-test result, Lighthouse scores and updated desktop/phone/tablet screenshots.
 
 ## Release policy
 

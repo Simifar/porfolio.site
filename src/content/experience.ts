@@ -34,8 +34,8 @@ export const experience: ExperienceEntry[] = [
     practice: {
       title: { en: 'In practice · classroom PC maintenance', ru: 'На практике · обслуживание компьютеров' },
       detail: {
-        en: 'The work covered both rebuilding computers and servicing individual parts: power supplies and fans. Equipment inventory was a separate part of the work.',
-        ru: 'При обслуживании компьютеров ремонтировал блоки питания и смазывал вентиляторы.',
+        en: 'I repaired power supplies and serviced cooling fans.',
+        ru: 'Ремонтировал блоки питания и обслуживал вентиляторы.',
       },
     },
   },
@@ -69,7 +69,7 @@ export const experience: ExperienceEntry[] = [
     outcomes: [
       {
         en: 'Prepared 15 site UX audits — current problems, proposed changes and references — as the starting point for a presale conversation with a prospect.',
-        ru: 'Подготовил 15 UX-аудитов сайтов: описал проблемы, предложил решения и подобрал примеры. Эти материалы служили основой для первого обсуждения проекта с потенциальным клиентом.',
+        ru: 'Подготовил 15 UX-аудитов сайтов для первых обсуждений проектов с потенциальными клиентами. Описал проблемы и предложил решения.',
       },
       {
         en: 'Created reusable audit and presale document templates.',

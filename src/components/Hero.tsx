@@ -1,57 +1,27 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Briefcase, CircuitBoard, FileText, GraduationCap, Monitor, Server, Wrench } from 'lucide-react';
-import { Link } from 'react-router';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../lib/context';
-import { worldCopy } from '../content/world';
-import RelayTurntable from './arena/RelayTurntable';
-
-const proofIcons = [Monitor, GraduationCap, Server];
-const lobby = {
-  en: { title: 'Portfolio', lab: 'Workshop', labDetail: 'PCs, systems and tools' },
-  ru: { title: 'Портфолио', lab: 'Мастерская', labDetail: 'Компьютеры, системы и инструменты' },
-};
+import { EMAIL } from './Toast';
 
 export default function Hero() {
   const { t, lang } = useApp();
-  const w = worldCopy[lang];
-  const copy = lobby[lang];
-  const [firstName, ...surname] = w.name.split(' ');
+  const { hero } = t;
   return (
-    <section id="hero" className="lobby" aria-labelledby="hero-title">
-      <div className="lobby-topline">
-        <span>{copy.title}</span>
-        <span className="lobby-available"><i aria-hidden="true" />{w.available}</span>
-      </div>
-      <div className="lobby-banner" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}figures/relay/relay-yard.svg)` }}>
-        <div className="lobby-heading hero-identity">
-          <h1 id="hero-title" className="lobby-title"><span>{firstName}</span>{' '}<span>{surname.join(' ')}</span></h1>
-          <p className="lobby-role">{w.role}</p>
-        </div>
-        <RelayTurntable />
-        <div className="lobby-copy hero__copy">
-          <p className="lobby-deck">{t.hero.supporting}</p>
-          <div className="lobby-actions">
-            <Link to="/?section=experience" className="button-primary">{t.hero.cta}<ArrowDown size={16} aria-hidden="true" /></Link>
-            <a href={`${import.meta.env.BASE_URL}resume/egor-matafonov-${lang}.pdf`} className="button-secondary" download><FileText size={16} aria-hidden="true" />{w.resume}</a>
-            <Link to="/?section=contact" className="lobby-contact">{t.hero.contactLink}<ArrowUpRight size={14} aria-hidden="true" /></Link>
-          </div>
+    <section id="hero" className="hero site-shell" aria-labelledby="hero-title">
+      <div className="hero-identity">
+        <p className="availability">{hero.available}<span aria-hidden="true">/</span>{hero.location}</p>
+        <h1 id="hero-title">{t.nav.brand}</h1>
+        <p className="hero-role">{hero.headline}</p>
+        <p className="hero-summary">{hero.intro}<strong>{hero.proof}</strong>{hero.supporting}</p>
+        <div className="hero-actions">
+          <a className="button-primary" href={import.meta.env.BASE_URL + 'resume/egor-matafonov-' + lang + '.pdf'} download>
+            {hero.resume}<ArrowDown size={18} aria-hidden="true" />
+          </a>
+          <a className="email-link" href={'mailto:' + EMAIL}>
+            {hero.contactLink}<ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
-      <ul className="hero__proofs lobby-facts" aria-label={t.hero.proofsLabel}>
-        {t.hero.proofs.map((proof, index) => {
-          const Icon = proofIcons[index] ?? CircuitBoard;
-          return <li key={proof.value}><Icon size={25} aria-hidden="true" /><div><strong>{proof.value}</strong><span>{proof.label}</span></div></li>;
-        })}
-      </ul>
-      <nav className="lobby-dock" aria-label={lang === 'en' ? 'Portfolio sections' : 'Разделы портфолио'}>
-        <Link to="/?section=work" className="lobby-portal lobby-portal--projects">
-          <span className="portal-icon"><Briefcase aria-hidden="true" /></span>
-          <span><strong>{t.nav.work}</strong><small>TaskFocus, MindTrack, CortexMap</small></span><ArrowRight className="portal-arrow" aria-hidden="true" />
-        </Link>
-        <Link to="/?section=workstation" className="lobby-portal lobby-portal--lab">
-          <span className="portal-icon"><Wrench aria-hidden="true" /></span>
-          <span><strong>{copy.lab}</strong><small>{copy.labDetail}</small></span><ArrowRight className="portal-arrow" aria-hidden="true" />
-        </Link>
-      </nav>
+      <img className="pc-diagram" src={import.meta.env.BASE_URL + 'pc.svg'} width="450" height="390" alt="" />
     </section>
   );
 }

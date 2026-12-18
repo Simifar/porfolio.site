@@ -22,20 +22,15 @@ test('home explains experience and projects, and case back returns to the projec
   await expect(page.getByRole('heading', { name: 'УЦ «Потенциал»' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'O!task' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Web Do' })).toBeVisible();
-  await expect(page.locator('#experience')).toContainText('Assembled and reassembled more than 50 computers.');
-  await expect(page.locator('#experience')).toContainText('Inventoried computer equipment in classrooms.');
+  await expect(page.locator('#hero')).toContainText('more than 50 computers');
+  await expect(page.locator('#experience')).toContainText('repaired power supplies');
+  await expect(page.locator('#inventory')).toContainText('Equipment inventory');
   await expect(page.locator('#experience')).toContainText('the roles and permissions guide was published on the O!task website');
   await expect(page.locator('#experience')).toContainText('as the starting point for a presale conversation');
   await expect(page.getByRole('heading', { name: /Yekaterinburg College of Economics and Technology/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open to IT support roles' })).toBeAttached();
-  const approach = page.locator('#about');
-  await expect(approach).not.toContainText('untested hypothesis');
-  await expect(approach).toContainText('Hands-on · PC hardware');
-  await expect(approach).toContainText('Windows, Linux including Debian, and virtualization');
-  await expect(approach.getByRole('link', { name: 'Work at Potencial', exact: true })).toHaveAttribute('href', '#/?section=experience');
-  await approach.getByRole('link', { name: 'Work at Potencial', exact: true }).click();
-  await expect.poll(() => page.locator('#experience').evaluate(element => Math.round(element.getBoundingClientRect().top))).toBeLessThan(200);
-  await page.getByRole('link', { name: 'See technical experience' }).click();
+  await expect(page.locator('#inventory')).toContainText('Currently learning');
+  await page.locator('#site-nav').getByRole('link', { name: 'Experience' }).click();
   await expect(page).toHaveURL(/section=experience/);
   await expect.poll(() => page.locator('#experience').evaluate(element => Math.round(element.getBoundingClientRect().top))).toBeLessThan(200);
   await expect(page.getByRole('article', { name: 'TaskFocus' }).getByRole('link', { name: 'Open product' })).toHaveAttribute('href', 'https://taskfocus-eight.vercel.app/');
@@ -78,11 +73,9 @@ test('hero shows role, proof points and primary CTA above the fold without dupli
     const hero = page.locator('#hero');
     await expect(hero.getByText('Egor Matafonov', { exact: true })).toBeInViewport();
     await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
-    await expect(hero.getByRole('list', { name: 'Key facts' }).getByRole('listitem')).toHaveCount(3);
-    for (const item of await hero.getByRole('list', { name: 'Key facts' }).getByRole('listitem').all()) {
-      await expect(item).toBeInViewport({ ratio: 1 });
-    }
-    await expect(hero.getByRole('link', { name: 'See technical experience' })).toBeInViewport({ ratio: 1 });
+    await expect(hero.locator('strong')).toHaveText('more than 50 computers');
+    await expect(hero.getByRole('link', { name: 'Resume PDF' })).toBeInViewport({ ratio: 1 });
+    await expect(hero.getByRole('link', { name: 'Email me' })).toBeInViewport({ ratio: 1 });
     await expect(page.locator('img[src$="mindtrack-result.png"]')).toHaveCount(1);
   }
 });
@@ -141,15 +134,18 @@ test('all case routes load directly with covers and distinct canonical pages', a
     await expectNoHorizontalScroll(page);
     const mainImage = page.locator('.case-visual__image');
     if (await mainImage.count()) {
-      await expect(mainImage).toHaveAttribute('src', new RegExp(`${slug}-cover\\.webp$`));
-      await expect.poll(() => mainImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1600);
+      const screenshot = { taskfocus: 'taskfocus-today.png', mindtrack: 'mindtrack-result.png', cortexmap: 'cortexmap-home.png' }[slug];
+      await expect(mainImage).toHaveAttribute('src', '/projects/' + screenshot);
+      await expect.poll(() => mainImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', new RegExp(`${slug}-cover\\.png$`));
     }
     await expect(page.getByRole('link', { name: 'Shareable page' })).toHaveAttribute('href', new RegExp(`/work/${slug}/$`));
   }
 
   await page.goto('/#/work/taskfocus');
-  await expect(page.locator('.case-gallery img')).toHaveCount(4);
+  const screenshots = await page.locator('.case-visual img, .case-gallery img').evaluateAll(nodes => nodes.map(node => node.getAttribute('src')));
+  expect(screenshots).toHaveLength(4);
+  expect(new Set(screenshots).size).toBe(4);
   for (const image of await page.locator('.case-gallery img').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
@@ -218,7 +214,7 @@ test('every case renders on desktop and phone in both languages and themes', asy
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('html')).toHaveClass(new RegExp(theme));
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'en' ? 'Egor Matafonov' : 'Егор Матафонов');
-        await expect(page.locator('.hero-identity')).toContainText(lang === 'en' ? 'IT Support & PC Hardware' : 'компьютерное оборудование');
+        await expect(page.locator('.hero-identity')).toContainText(lang === 'en' ? 'IT Support & PC Hardware' : 'обслуживание ПК');
         await expectNoHorizontalScroll(page);
         for (const slug of slugs) {
           await page.goto(`/#/work/${slug}`);
@@ -315,6 +311,7 @@ test('static case pages expose indexable bilingual HTML and usable links', async
       expect(html).toContain(`<h1>${slug === 'taskfocus' ? 'TaskFocus' : slug === 'mindtrack' ? 'MindTrack' : 'CortexMap'}</h1>`);
     }
   }
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto('/ru/work/taskfocus/');
   await expect(page.getByRole('heading', { name: 'Решения проекта' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Открыть приложение' })).toHaveAttribute('href', 'https://taskfocus-eight.vercel.app/');
@@ -391,9 +388,9 @@ test('reduced motion shows all content and technical hero without animation', as
   await page.goto('/');
   expect(await page.evaluate(() => document.querySelectorAll('[data-reveal]:not([data-revealed="instant"])').length)).toBe(0);
   expect(await page.locator('#hero').getAttribute('data-intro')).toBeNull();
-  await expect(page.locator('.hero-practice')).toBeVisible();
-  await expect(page.locator('.relay-figure')).toHaveAttribute('src', /view-0\.webp$/);
-  expect(await page.locator('.relay-figure').evaluate(node => node.getAnimations().length)).toBe(0);
+  const illustration = page.locator('.pc-diagram');
+  await expect(illustration).toBeVisible();
+  expect(await illustration.evaluate(node => node.getAnimations().length)).toBe(0);
   await page.locator('#work').scrollIntoViewIfNeeded();
   expect(await page.locator('#work .project-image-frame').first().evaluate(element => getComputedStyle(element).clipPath)).toBe('none');
 });
@@ -476,11 +473,11 @@ test('sections re-rendered by a language switch still reveal when the reader rea
   await page.goto('/');
   await page.getByRole('button', { name: 'Russian' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await page.locator('#about').scrollIntoViewIfNeeded();
-  const items = page.locator('#about .practice-item');
-  await expect(items).toHaveCount(4);
+  await page.locator('#inventory').scrollIntoViewIfNeeded();
+  const items = page.locator('#inventory .skill-row');
+  await expect(items).toHaveCount(3);
   await expect.poll(() => items.evaluateAll(elements => elements.every(element => element.hasAttribute('data-revealed')))).toBeTruthy();
-  await expect.poll(() => items.evaluateAll(elements => elements.map(element => getComputedStyle(element).opacity).join())).toBe('1,1,1,1');
+  await expect.poll(() => items.evaluateAll(elements => elements.map(element => getComputedStyle(element).opacity).join())).toBe('1,1,1');
 });
 
 test('screenshots reveal when the reader scrolls back up to them', async ({ page }) => {
