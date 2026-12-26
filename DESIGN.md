@@ -1,19 +1,22 @@
-# Egor Matafonov · portfolio
+# Egor Matafonov — Apple-inspired design
 
-## Reading order
+Approved portfolio design for GitHub Pages. Keep production paths and existing routes.
 
-The first screen introduces Egor, the role he is seeking, where he can work, and the number of computers he assembled and rebuilt. The two actions download the localized resume and open the email client. Give practical work at Potencial priority over the software projects.
+## Direction
 
-The navigation follows the document order. Experience includes a short education entry. Skills distinguish hands-on work, practical exposure and current study. Keep the work with 1C databases and Windows Server separate from the study of Windows, Linux and virtualization. Describe AI assistance in the projects section. The detailed product decisions and the interactive five-task demo belong on the case pages.
+Recruiters evaluating IT Support and hardware experience should immediately see the person's name, actual role, evidence of practical work, then reach the resume/email. Retain the bilingual copy, source claims, original PC drawing, project screenshots, PDF files, routes, navigation, case studies, theme switch, command menu and clipboard behavior. No invented roles, outcomes or projects.
 
-## Visual system
+Use Apple HIG as visual inspiration (hierarchy, space, focus, adaptation), not branding or a replica of macOS. A high-contrast editorial web portfolio: a decisively large role headline, compact identity, one original technical illustration in a neutral gallery panel, then restrained sections with real work. The projects are secondary to practical employment but get generous product-like image framing.
 
-Use IBM Plex Sans for headings and body copy, with IBM Plex Mono for keyboard hints and compact metadata. The light palette combines #fafbfd, #142035 and #1b52bc. The dark palette combines #101928, #f2f6ff and #8fbaff. Keep primary content within 1180px, separate sections with fine rules, and reserve filled emphasis for the resume action.
+## Tokens
 
-The vector PC drawing is decorative. At widths up to 850px, prioritize the role and contact actions and use a single reading column. Collapse the desktop navigation at 1023px. The project list features TaskFocus, followed by MindTrack and CortexMap. Use real application screenshots on the website. Keep the social covers and their own alt text for link previews.
+- Light: white #fff; secondary #f5f5f7; elevated #fff; primary #1d1d1f; secondary #424245; muted #6e6e73; border #d2d2d7; accent #0066cc; action white.
+- Dark: near-black #101011, secondary #1c1c1e, elevated #262629, text #f5f5f7, secondary #c9c9ce, accent #80baff. Keep visible boundaries and focus.
+- Typography: native system sans with Cyrillic-capable IBM Plex fallback; bold restrained heading scale, 16–18 px body, tabular stat, consistent baseline.
+- Layout: max 1160 px; generous gutters, 2-column hero on wide screens; 1 column and hidden decorative card on mobile; focus on the resume before scroll.
+- Radii: 24–28 px for feature surfaces, 16–20 px for image frames, pill for primary action; fine borders otherwise. No glitter, faux badges or unrelated icon grids.
+- Motion: existing interaction transitions and reduced motion preserved; avoid motion on every card merely for decoration.
 
-## Interaction and checks
+## Verification
 
-Preserve RU and EN URLs, stored language and color choices, reduced motion, keyboard navigation, skip links, the command menu, and clipboard feedback. The previous workshop link now opens Skills. The previous profile and milestones links open the introduction. Retain the former Relay files for direct links. Commit 4cea731 contains the full earlier experience.
-
-Check home, case, and static routes in both languages and both themes. Verify the PDFs after running the asset generator. Keep the Pages prefix /porfolio.site/ in production builds. See README.md for verification commands.
+Build and typecheck; look at the real UI for both languages, mobile and desktop, both themes, and primary actions. Case overview and linked case routes must remain functional. Preserve original source text and link destinations. Content revisions are separate from visual updates; verify changed claims before publishing.
