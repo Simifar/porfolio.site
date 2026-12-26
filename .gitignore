@@ -7,3 +7,7 @@ build/
 .lighthouseci/
 playwright-report/
 test-results/
+.playwright-cli/
+/output/*.png
+/output/playwright/*.png
+/output/production-base-results.json
