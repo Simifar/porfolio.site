@@ -8,7 +8,7 @@ The site documents my work assembling and reassembling more than 50 computers an
 
 ## Design
 
-The home page puts practical experience first. Its five sections cover the introduction, experience and education, skills grouped by level of practice, personal projects, and contacts. The PC illustration is an original SVG. Both color schemes use local IBM Plex fonts.
+The home page puts practical experience first. It includes an interactive PC illustration, technical webinar workflow, experience timeline, skills grouped by level of practice, project previews, and contacts. Each project case includes a compact interactive demonstration and links to the full product. Both color schemes use local IBM Plex fonts.
 
 ## What is here
 
