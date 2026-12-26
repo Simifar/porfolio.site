@@ -15,7 +15,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'УЦ «Потенциал»',
     role: { en: 'PC hardware work', ru: 'Работа с компьютерным оборудованием' },
-    period: { en: 'Oct 2024–Aug 2026', ru: 'Октябрь 2024 — август 2026' },
+    period: { en: 'Oct 2024–present', ru: 'Октябрь 2024 — настоящее время' },
     context: { en: 'Classroom computer equipment', ru: 'Компьютеры в учебных аудиториях' },
     work: {
       en: 'Worked on classroom computer equipment, 1C databases and Windows Server at the training center.',
@@ -43,7 +43,7 @@ export const experience: ExperienceEntry[] = [
     company: 'O!task',
     compact: true,
     role: { en: 'Junior Product / Growth Specialist', ru: 'Junior Product / Growth Specialist' },
-    period: { en: 'Jan–Aug 2026', ru: 'Январь — август 2026' },
+    period: { en: '6 months · remote', ru: '6 месяцев · удалённо' },
     context: { en: 'B2B SaaS · tasks, CRM, finance, knowledge base', ru: 'B2B SaaS · задачи, CRM, финансы, база знаний' },
     work: {
       en: 'Prepared user documentation and structured product information. Handled partner communications.',

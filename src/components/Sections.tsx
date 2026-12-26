@@ -6,6 +6,7 @@ import { skillGroups } from '../content/skills';
 import { useApp } from '../lib/context';
 import TransitionLink from './TransitionLink';
 import { EMAIL, copyEmail } from './Toast';
+import ProjectDemoShowcase from './ProjectDemoShowcase';
 
 function ProjectActions({ project }: { project: (typeof projects)[number] }) {
   const { t } = useApp();
@@ -96,7 +97,7 @@ export function SelectedWork() {
     <section id="work" className="site-shell projects" aria-labelledby="work-title">
       <div className="split">
         <h2 id="work-title" className="section-title">{t.nav.work}</h2>
-        <p>{t.work.subtitle}</p>
+        <div className="work-intro-copy"><p>{t.work.subtitle}</p><Link className="work-demo-jump" to="/?section=project-demos">{lang === 'ru' ? 'Попробовать интерактивные демо' : 'Try the interactive demos'} <ArrowDown size={16} aria-hidden="true" /></Link></div>
       </div>
       <div className="project-list">
         {projects.map(project => {
@@ -117,6 +118,7 @@ export function SelectedWork() {
           );
         })}
       </div>
+      <ProjectDemoShowcase />
     </section>
   );
 }

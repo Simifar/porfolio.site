@@ -1,0 +1,54 @@
+/* Self-contained Apple-inspired portfolio additions. Use existing theme roles. */
+.portfolio-proof { padding-block: clamp(2.4rem,5vw,4.4rem); border-top: 1px solid var(--color-border); min-width:0; }
+.proof-heading { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr); gap:1.75rem; align-items:end; margin-bottom:1.7rem; }
+.proof-heading .section-title { margin:0; }
+.proof-eyebrow {color:var(--color-accent); font-size:.8rem; font-weight:650; letter-spacing:.065em; margin:0 0 .65rem;}
+.proof-heading > p {color:var(--color-text-secondary); font-size:1.05rem; line-height:1.5; max-width:48ch; margin:0; justify-self:end;}
+.proof-flow {background:var(--color-bg-secondary); border:1px solid var(--color-border); border-radius:var(--surface-radius,26px); padding:clamp(.85rem,2.4vw,1.8rem);}
+.proof-flow-nav {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem;}
+.proof-flow-stage {min-width:0; display:flex; flex-direction:column; align-items:flex-start; text-align:left; min-height:114px; gap:.3rem; padding:.78rem .8rem; background:var(--color-bg-elevated); border:1px solid var(--color-border); border-radius:14px; cursor:pointer; }
+.proof-flow-stage:hover {border-color:var(--color-border-hover);}
+.proof-flow-stage[aria-pressed=true] {border-color:var(--color-accent); box-shadow:inset 0 0 0 1px var(--color-accent);}
+.proof-flow-stage:focus-visible, .proof-career-links a:focus-visible {outline:2px solid var(--color-accent); outline-offset:3px;}
+.proof-flow-stage__top {display:flex; width:100%; align-items:center; justify-content:space-between; color:var(--color-text-muted); margin-bottom:.2rem; font-size:.75rem; font-variant-numeric:tabular-nums;}
+.proof-flow-stage[aria-pressed=true] .proof-flow-stage__top {color:var(--color-accent);}
+.proof-flow-stage strong {font-weight:650; font-size:clamp(.85rem,1.35vw,1.02rem); line-height:1.2; overflow-wrap:anywhere;}
+.proof-flow-stage__summary {color:var(--color-text-muted); font-size:.78rem; line-height:1.25; overflow-wrap:anywhere;}
+.proof-flow-detail {display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:clamp(1.2rem,4vw,3rem); align-items:center; border-radius:20px; margin-top:.7rem; padding:clamp(1.15rem,3vw,2.15rem); background:var(--color-bg-elevated); min-height:260px; }
+.proof-flow-overview h3 {font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:650; line-height:1.12; letter-spacing:-.04em; margin:.55rem 0 .9rem;}
+.proof-stage-index {font-size:.77rem; font-weight:600; color:var(--color-accent); font-variant-numeric:tabular-nums;}
+.proof-flow-overview p {color:var(--color-text-secondary); font-size:.99rem; line-height:1.58; margin:0;}
+.proof-flow-visual {min-width:0;}
+.proof-flow-nodes {display:grid; grid-auto-rows:1fr; gap:.5rem;}
+.proof-flow-node {display:grid; grid-template-columns:26px minmax(0,1fr); align-items:center; gap:.8rem; padding:.72rem .9rem; border:1px solid var(--color-border); border-radius:13px; background:var(--color-bg); min-width:0;}
+.proof-flow-node svg {color:var(--color-accent);}
+.proof-flow-node strong, .proof-flow-node small {display:block; overflow-wrap:anywhere;}
+.proof-flow-node strong {font-size:.93rem; font-weight:650; line-height:1.24;}
+.proof-flow-node small {font-size:.78rem; color:var(--color-text-muted); line-height:1.35; margin-top:.16rem;}
+.proof-flow-output {display:flex; align-items:center; gap:.6rem; font-size:.85rem; color:var(--color-text-secondary); padding:.68rem .85rem 0;}
+.proof-flow-output svg {color:var(--color-accent); flex-shrink:0;}
+.proof-flow-note {color:var(--color-text-muted); font-size:.79rem; line-height:1.35; margin: .95rem .25rem .1rem;}
+.proof-career {display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1.5rem,4.5vw,3.8rem);}
+.proof-career-rail {list-style:none;padding:0 0 0 15px; margin:0; position:relative;display:grid;gap:1.3rem;}
+.proof-career-rail::before {position:absolute;content:'';width:1px;background:var(--color-border);top:.58rem;bottom:1.1rem;left:2px;}
+.proof-career-rail li {position:relative;min-width:0;display:grid;gap:.5rem;}
+.proof-career-dot {width:9px;height:9px;border-radius:50%;background:var(--color-text-muted);position:absolute;left:-17px;top:.44rem;outline:3px solid var(--color-bg);}
+.proof-career-dot--present {background:var(--color-accent);}
+.proof-career-date {position:relative;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline;color:var(--color-text-muted);font-size:.83rem;line-height:1.25;min-height:1.04rem;}
+.proof-career-date time {font-weight:650;color:var(--color-text-primary);}
+.proof-career-card {padding:1.25rem 1.15rem;background:var(--color-bg-secondary);border:1px solid var(--color-border);border-radius:18px;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:.85rem;}
+.proof-career-icon {width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--color-bg-elevated);color:var(--color-accent);border:1px solid var(--color-border);}
+.proof-career-card h3,.proof-career-branch h3{margin:0;font-size:1.1rem;font-weight:650;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere;}
+.proof-career-card p,.proof-career-branch p{margin:.28rem 0 0;font-size:.92rem;line-height:1.4;color:var(--color-text-secondary);}
+.proof-career-branches {min-width:0;display:flex;flex-direction:column;gap:.5rem;}
+.proof-career-branch-heading {font-size:.81rem;font-weight:650;color:var(--color-text-muted);}
+.proof-career-branch {display:grid;grid-template-columns:26px minmax(0,1fr);gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--color-border);}
+.proof-career-branch > svg{color:var(--color-accent);margin-top:.1rem;}
+.proof-career-branch small{display:block;color:var(--color-text-muted);font-size:.81rem;margin-top:.25rem;line-height:1.35;}
+.proof-career-branch-heading--projects{margin-top:.2rem;}
+.proof-career-links{display:flex;flex-wrap:wrap;gap:.45rem;}
+.proof-career-links a{display:inline-flex;align-items:center;gap:.52rem;min-height:44px;padding:.4rem .8rem;border:1px solid var(--color-border);border-radius:999px;font-size:.86rem;font-weight:550;color:var(--color-text-primary);text-decoration:none;}
+.proof-career-links a:hover{color:var(--color-accent);border-color:var(--color-accent);}
+@media(max-width:850px){.proof-heading{grid-template-columns:1fr;gap:.7rem;margin-bottom:1.35rem}.proof-heading>p{justify-self:start}.proof-flow-detail{grid-template-columns:1fr;gap:1.25rem;min-height:0}.proof-flow-stage{padding:.75rem}.proof-career{grid-template-columns:1fr;gap:1.5rem}}
+@media(max-width:590px){.proof-flow-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.proof-flow-stage{min-height:104px}.proof-flow-detail{padding:1rem}.proof-flow-overview h3{font-size:1.5rem}.proof-flow-node{padding:.65rem .7rem}.proof-career-rail{gap:1rem}.proof-career-card{padding:1rem .75rem;grid-template-columns:36px minmax(0,1fr);gap:.65rem}.proof-career-icon{height:36px;width:36px;}.proof-career-links a{padding:.38rem .62rem}}
+@media(prefers-reduced-motion:reduce){.portfolio-proof *, .portfolio-proof *::before {transition:none!important;animation:none!important;}}

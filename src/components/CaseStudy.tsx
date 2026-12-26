@@ -8,6 +8,8 @@ import { CommandMenuTrigger } from './CommandMenuTrigger';
 import TransitionLink from './TransitionLink';
 import CaseToc from './CaseToc';
 import TodayLimitDemo from './TodayLimitDemo';
+import ZoomableImage from './ZoomableImage';
+import ProductDemo from './ProductDemo';
 import { copyEmail } from './Toast';
 
 // A section either reveals as one block, or (revealItems) lets its rows
@@ -40,7 +42,7 @@ function SkipToCaseContent({ label }: { label: string }) {
 
 export default function CaseStudy() {
   const { slug } = useParams<{ slug: string }>();
-  const { lang, t } = useApp();
+  const { lang, t, theme } = useApp();
   const project = projects.find(item => item.slug === slug);
   const currentIndex = projects.findIndex(item => item.slug === slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
@@ -112,24 +114,12 @@ export default function CaseStudy() {
 
             {project.visual && (
               <figure className="case-visual">
-                <a
+                <ZoomableImage
                   href={import.meta.env.BASE_URL + project.cardScreenshot.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={`case-visual__frame case-image-link${project.visual.kind === 'cover' ? ' portfolio-cover' : ''}`}
-                  aria-label={`${t.caseStudy.fullImage}: ${project.name}`}
-                >
-                  <img
-                    src={import.meta.env.BASE_URL + project.cardScreenshot.src}
-                    alt={project.cardScreenshot.alt[lang]}
-                    width={project.cardScreenshot.width}
-                    height={project.cardScreenshot.height}
-                    loading="eager"
-                    decoding="async"
-                    className="case-visual__image"
-                    data-morph="image"
-                  />
-                </a>
+                  label={`${t.caseStudy.fullImage}: ${project.name}`}
+                  image={{src: import.meta.env.BASE_URL + project.cardScreenshot.src, alt: project.cardScreenshot.alt[lang], width: project.cardScreenshot.width, height: project.cardScreenshot.height, loading: 'eager', decoding: 'async', className: 'case-visual__image', 'data-morph': 'image'}}
+                />
                 <figcaption className="case-visual__caption">
                   <p className="case-visual__focus">{project.cardFocus[lang]}</p>
                 </figcaption>
@@ -234,22 +224,12 @@ export default function CaseStudy() {
                       <div className="case-gallery__grid">
                         {project.gallery.map(image => (
                           <figure key={image.src} className="case-gallery__item" data-reveal="">
-                            <a
+                            <ZoomableImage
                               href={import.meta.env.BASE_URL + image.src.replace(/^\/+/, '')}
-                              target="_blank"
-                              rel="noopener noreferrer"
                               className="case-image-link"
-                              aria-label={`${t.caseStudy.fullImage}: ${image.caption[lang]}`}
-                            >
-                              <img
-                                src={import.meta.env.BASE_URL + image.src.replace(/^\/+/, '')}
-                                alt={image.alt[lang]}
-                                width={image.width}
-                                height={image.height}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </a>
+                              label={`${t.caseStudy.fullImage}: ${image.caption[lang]}`}
+                              image={{src: import.meta.env.BASE_URL + image.src.replace(/^\/+/, ''), alt: image.alt[lang], width: image.width, height: image.height, loading: 'lazy', decoding: 'async'}}
+                            />
                             <figcaption>{image.caption[lang]}</figcaption>
                           </figure>
                         ))}
@@ -323,6 +303,10 @@ export default function CaseStudy() {
             </div>
           </section>
         )}
+
+        <section id="case-demo" className="case-demo-strip" aria-label={lang === 'ru' ? 'Попробовать интерфейс' : 'Try the interface'}>
+          <ProductDemo key={project.slug} slug={project.slug} lang={lang} theme={theme} live={project.live} />
+        </section>
 
         <section className="case-cta" aria-labelledby="case-cta-title">
           <div className="case-cta__inner" data-reveal="">

@@ -20,3 +20,7 @@ Use Apple HIG as visual inspiration (hierarchy, space, focus, adaptation), not b
 ## Verification
 
 Build and typecheck; look at the real UI for both languages, mobile and desktop, both themes, and primary actions. Case overview and linked case routes must remain functional. Preserve original source text and link destinations. Content revisions are separate from visual updates; verify changed claims before publishing.
+
+## Interactive edition
+
+Five approved additions: hardware hotspots explain existing hands-on experience without inventing component specifications; project demos are isolated, honest examples with direct live product links; practical IT case explains the webinar workflow without internal records; compact timeline communicates the real experience/education chronology; shared-element transitions and a native screenshot viewer add polish without impeding reading. The mobile hardware panel opens on request; all controls work by touch and keyboard. Respect reduced motion, keep contact and localized PDFs above the fold, avoid sending personal demo data, and preserve the original routes.

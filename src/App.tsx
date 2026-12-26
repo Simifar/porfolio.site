@@ -9,6 +9,7 @@ import { Experience, SelectedWork, Skills, Contact, Footer } from './components/
 import CaseStudy from './components/CaseStudy';
 import NotFound from './components/NotFound';
 import { ToastRegion } from './components/Toast';
+import { WebinarWorkflow, CareerTimeline } from './components/PortfolioProof';
 
 function PageMetadata() {
   const { pathname } = useLocation();
@@ -64,12 +65,13 @@ function ScrollReset() {
   const { pathname, search, key } = useLocation();
 
   useEffect(() => {
-    const target = pathname === '/' ? new URLSearchParams(search).get('section') : null;
+    const requested = new URLSearchParams(search).get('section');
+    const target = pathname === '/' ? requested : pathname.startsWith('/work/') && requested === 'case-demo' ? requested : null;
     // Bookmarks from the arcade version still reach the corresponding content.
     const section = target === 'workstation' ? 'inventory'
       : target === 'about' || target === 'highlights' ? 'hero' : target;
     const frame = window.requestAnimationFrame(() => {
-      if (section && ['hero', 'experience', 'work', 'contact', 'inventory'].includes(section)) {
+      if (section && ['hero', 'experience', 'work', 'contact', 'inventory', 'webinar-workflow', 'career-timeline', 'project-demos', 'case-demo'].includes(section)) {
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' });
       } else {
@@ -113,7 +115,9 @@ function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Experience />
+        <WebinarWorkflow />
         <Skills />
+        <CareerTimeline />
         <SelectedWork />
         <Contact />
       </main>

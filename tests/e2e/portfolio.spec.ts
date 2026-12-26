@@ -19,9 +19,9 @@ test('home explains experience and projects, and case back returns to the projec
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Egor Matafonov');
   await expect(page.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'УЦ «Потенциал»' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'O!task' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Web Do' })).toBeVisible();
+  await expect(page.locator('#experience').getByRole('heading', { name: 'УЦ «Потенциал»' })).toBeVisible();
+  await expect(page.locator('#experience').getByRole('heading', { name: 'O!task' })).toBeVisible();
+  await expect(page.locator('#experience').getByRole('heading', { name: 'Web Do' })).toBeVisible();
   await expect(page.locator('#hero')).toContainText('more than 50 computers');
   await expect(page.locator('#experience')).toContainText('repaired power supplies');
   await expect(page.locator('#inventory')).toContainText('Equipment inventory');

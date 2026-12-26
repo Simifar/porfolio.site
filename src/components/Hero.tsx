@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../lib/context';
 import { EMAIL } from './Toast';
+import PcExplorer from './PcExplorer';
 
 export default function Hero() {
   const { t, lang } = useApp();
@@ -21,15 +22,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero-visual" aria-hidden="true">
-        <div className="hero-visual__image">
-          <img className="pc-diagram" src={import.meta.env.BASE_URL + 'pc.svg'} width="450" height="390" alt="" />
-        </div>
-        <div className="hero-visual__caption">
-          <span className="hero-visual__metric">50<span>+</span></span>
-          <span className="hero-visual__label">{lang === 'ru' ? 'ПК собрано и пересобрано' : 'PCs assembled and rebuilt'}</span>
-        </div>
-      </div>
+      <PcExplorer />
     </section>
   );
 }
