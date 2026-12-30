@@ -8,11 +8,16 @@
 ## Experience
 - Potencial Training Center — computer equipment work, October 2024–present. Assembled and reassembled 50+ computers; inventoried classroom equipment; repaired power supplies and lubricated fans. Worked with 1C databases and Windows Server.
 - O!task — Junior Product / Growth Specialist, 6 months, remote. Historical role; prepared a published roles and permissions guide and an adopted knowledge base structure.
-- Web Do — Business Development / Presale Specialist, 2026 until August. Historical role; prepared UX audits and presale materials.
+- Web Do — Business Development / Presale Specialist, 2026. Historical role; completed 100+ personalized outreach messages and 10+ website UX audits, and prepared reusable presale materials.
 
 ## Education
 - Yekaterinburg College of Economics and Technology (EETC), 2026.
 - 09.02.07 Information Systems and Programming, secondary vocational education.
+
+## Work samples
+- [O!task roles and permissions guide](https://otask.ru/tx_cat_support/roli/): published guide from the product project.
+- Potencial: simplified webinar workflow and hardware practice; no internal records.
+- Web Do: portfolio audit example is illustrative, not a client document.
 
 ## Projects
 - [TaskFocus case](https://simifar.github.io/porfolio.site/work/taskfocus/): published task planner with a daily list limited to five tasks and genuine signed-in screenshots. Requires sign-in; signed-in workflows were not rechecked for this portfolio update. No user validation or usage data. [Live app](https://taskfocus-eight.vercel.app/) · [Source](https://github.com/Simifar/taskfocus)

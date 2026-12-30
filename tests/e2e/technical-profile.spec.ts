@@ -5,9 +5,10 @@ test('technical experience is the main entry point and precedes software project
   for (const lang of ['en', 'ru']) {
     await page.goto(`/?lang=${lang}`);
     const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(node => node.id));
-    expect(sections).toEqual(['hero', 'experience', 'webinar-workflow', 'inventory', 'career-timeline', 'work', 'contact']);
+    expect(sections).toEqual(['hero', 'experience', 'inventory', 'work', 'contact']);
     await expect(page.locator('#experience')).toContainText('Windows Server');
-    await expect(page.locator('#hero img')).toHaveAttribute('src', /pc\.svg$/);
+    await expect(page.locator('#experience .pc-diagram')).toHaveAttribute('src', /pc\.svg$/);
+    await expect(page.locator('#hero .pc-diagram')).toHaveCount(0);
     await expect(page.locator('#hero img[src*="projects/"]')).toHaveCount(0);
   }
 });

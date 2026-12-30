@@ -126,7 +126,7 @@ export const en: Content = {
     description: 'Egor Matafonov: IT, digital projects, product documentation and research. Hands-on experience with computer equipment, B2B SaaS and UX audits. Open to remote opportunities.',
     projectTitleSuffix: 'Project case by Egor Matafonov',
     projectOverviewSuffix: 'Project overview by Egor Matafonov',
-    socialImageAlt: 'Egor Matafonov. IT and digital projects. 50+ PCs assembled and rebuilt. Information systems and programming graduate, 2026.',
+    socialImageAlt: 'Egor Matafonov. IT and digital projects. 2+ years at Potencial, 6 months of remote B2B SaaS experience, 100+ personalized outreach messages, 10+ UX audits.',
   },
   nav: {
     brand: 'Egor Matafonov',
@@ -279,7 +279,7 @@ export const ru: Content = {
     description: 'Егор Матафонов: IT, цифровые проекты, продуктовая документация и исследования. Опыт работы с компьютерной техникой, B2B SaaS и UX-аудитами. Открыт к удалённой работе.',
     projectTitleSuffix: 'Кейс проекта Егора Матафонова',
     projectOverviewSuffix: 'Обзор проекта Егора Матафонова',
-    socialImageAlt: 'Егор Матафонов. IT и цифровые проекты. Собрал и пересобрал более 50 ПК. ЕЭТК, информационные системы и программирование, выпуск 2026 года.',
+    socialImageAlt: 'Егор Матафонов. IT и цифровые проекты. 2+ года в «Потенциале», 6 месяцев удалённой работы в B2B SaaS, 100+ персонализированных обращений, 10+ UX-аудитов.',
   },
   nav: {
     brand: 'Егор Матафонов',

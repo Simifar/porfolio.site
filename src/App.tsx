@@ -9,7 +9,6 @@ import { Experience, SelectedWork, Skills, Contact, Footer } from './components/
 import CaseStudy from './components/CaseStudy';
 import NotFound from './components/NotFound';
 import { ToastRegion } from './components/Toast';
-import { WebinarWorkflow, CareerTimeline } from './components/PortfolioProof';
 
 function PageMetadata() {
   const { pathname } = useLocation();
@@ -46,7 +45,7 @@ function PageMetadata() {
     document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
     document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', socialVisual
       ? `https://simifar.github.io/porfolio.site/${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}`
-      : 'https://simifar.github.io/porfolio.site/og-image.png?v=positioning-20261230');
+      : 'https://simifar.github.io/porfolio.site/og-image.png?v=employer-20261230');
     document.querySelector<HTMLMetaElement>('meta[property="og:image:width"]')?.setAttribute('content', String(socialVisual?.width ?? 1200));
     document.querySelector<HTMLMetaElement>('meta[property="og:image:height"]')?.setAttribute('content', String(socialVisual?.height ?? 630));
     document.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.setAttribute('content', project ? 'article' : 'website');
@@ -55,7 +54,7 @@ function PageMetadata() {
     document.querySelector<HTMLMetaElement>('meta[name="twitter:image:alt"]')?.setAttribute('content', socialVisual?.alt[lang] ?? t.metadata.socialImageAlt);
     document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]')?.setAttribute('content', socialVisual
       ? `https://simifar.github.io/porfolio.site/${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}`
-      : 'https://simifar.github.io/porfolio.site/og-image.png?v=positioning-20261230');
+      : 'https://simifar.github.io/porfolio.site/og-image.png?v=employer-20261230');
   }, [lang, pathname, t]);
 
   return null;
@@ -69,11 +68,14 @@ function ScrollReset() {
     const target = pathname === '/' ? requested : pathname.startsWith('/work/') && requested === 'case-demo' ? requested : null;
     // Bookmarks from the arcade version still reach the corresponding content.
     const section = target === 'workstation' ? 'inventory'
-      : target === 'about' || target === 'highlights' ? 'hero' : target;
+      : target === 'about' || target === 'highlights' ? 'hero' : target === 'career-timeline' ? 'experience' : target;
     const frame = window.requestAnimationFrame(() => {
       if (section && ['hero', 'experience', 'work', 'contact', 'inventory', 'webinar-workflow', 'career-timeline', 'project-demos', 'case-demo'].includes(section)) {
         const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' });
+        const element = document.getElementById(section);
+        const details = element?.closest('details');
+        if (details) details.open = true;
+        element?.scrollIntoView({ behavior, block: 'start' });
       } else {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -115,9 +117,7 @@ function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Experience />
-        <WebinarWorkflow />
         <Skills />
-        <CareerTimeline />
         <SelectedWork />
         <Contact />
       </main>

@@ -4,11 +4,11 @@ Personal portfolio for opportunities in **IT, digital product support, analysis 
 
 **[Open the portfolio](https://simifar.github.io/porfolio.site/)** · [English](https://simifar.github.io/porfolio.site/) · [Русская версия](https://simifar.github.io/porfolio.site/?lang=ru)
 
-The site documents my work assembling and reassembling more than 50 computers and taking inventory of classroom equipment at Potencial Training Center. I also share software projects built independently; they are presented as projects, not as IT support employment.
+The site documents my work assembling and reassembling more than 50 computers and taking inventory of classroom equipment at Potencial Training Center. I also share personal software projects built with AI assistance; they are presented as projects, not commercial client work.
 
 ## Design
 
-The home page puts practical experience first. It includes an interactive PC illustration, technical webinar workflow, experience timeline, skills grouped by level of practice, project previews, and contacts. Each project case includes a compact interactive demonstration and links to the full product. Both color schemes use local IBM Plex fonts.
+The home page leads with work evidence and direct contact, then three professional cases (Potencial, O!task, Web Do) and practical capabilities. The interactive PC illustration, webinar workflow and product demos remain available in optional disclosures. Personal project previews are secondary. Each project case includes a compact interactive demonstration and links to the full product. Both color schemes use local IBM Plex fonts.
 
 ## What is here
 

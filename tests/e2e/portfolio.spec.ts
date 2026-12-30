@@ -19,17 +19,17 @@ test('home explains experience and projects, and case back returns to the projec
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Egor Matafonov');
   await expect(page.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
-  await expect(page.locator('#experience').getByRole('heading', { name: 'УЦ «Потенциал»' })).toBeVisible();
+  await expect(page.locator('#experience').getByRole('heading', { name: 'Potencial Training Centre' })).toBeVisible();
   await expect(page.locator('#experience').getByRole('heading', { name: 'O!task' })).toBeVisible();
   await expect(page.locator('#experience').getByRole('heading', { name: 'Web Do' })).toBeVisible();
-  await expect(page.locator('#hero')).toContainText('more than 50 computers');
-  await expect(page.locator('#experience')).toContainText('repaired power supplies');
+  await expect(page.locator('#experience')).toContainText('50+ computers assembled and rebuilt');
+  await expect(page.locator('#experience')).toContainText('Repaired power supplies');
   await expect(page.locator('#inventory')).toContainText('Equipment inventory');
-  await expect(page.locator('#experience')).toContainText('the roles and permissions guide was published on the O!task website');
-  await expect(page.locator('#experience')).toContainText('as the starting point for a presale conversation');
+  await expect(page.locator('#experience')).toContainText('The roles-and-permissions guide was published on the product website');
+  await expect(page.locator('#experience')).toContainText('100+ personalized outreach messages');
   await expect(page.getByRole('heading', { name: /Yekaterinburg College of Economics and Technology/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open to work and collaboration' })).toBeAttached();
-  await expect(page.locator('#inventory')).toContainText('Currently learning');
+  await expect(page.locator('#inventory')).toContainText('Operations & communications');
   await page.locator('#site-nav').getByRole('link', { name: 'Experience' }).click();
   await expect(page).toHaveURL(/section=experience/);
   await expect.poll(() => page.locator('#experience').evaluate(element => Math.round(element.getBoundingClientRect().top))).toBeLessThan(200);
@@ -73,9 +73,9 @@ test('hero shows role, proof points and primary CTA above the fold without dupli
     const hero = page.locator('#hero');
     await expect(hero.getByText('Egor Matafonov', { exact: true })).toBeInViewport();
     await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport();
-    await expect(hero.locator('strong')).toHaveText('more than 50 computers');
+    await expect(hero.locator('.hire-metrics')).toContainText('100+');
     await expect(hero.getByRole('link', { name: 'Resume PDF' })).toBeInViewport({ ratio: 1 });
-    await expect(hero.getByRole('link', { name: 'Email me' })).toBeInViewport({ ratio: 1 });
+    await expect(hero.getByRole('link', { name: 'Message on Telegram' })).toBeInViewport({ ratio: 1 });
     await expect(page.locator('img[src$="mindtrack-result.png"]')).toHaveCount(1);
   }
 });
@@ -388,6 +388,7 @@ test('reduced motion shows all content and technical hero without animation', as
   await page.goto('/');
   expect(await page.evaluate(() => document.querySelectorAll('[data-reveal]:not([data-revealed="instant"])').length)).toBe(0);
   expect(await page.locator('#hero').getAttribute('data-intro')).toBeNull();
+  await page.locator('#technical-proof > summary').click();
   const illustration = page.locator('.pc-diagram');
   await expect(illustration).toBeVisible();
   expect(await illustration.evaluate(node => node.getAnimations().length)).toBe(0);

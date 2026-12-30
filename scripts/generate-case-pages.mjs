@@ -71,7 +71,7 @@ function renderCase(project, lang) {
   const description = project.description[lang];
   const image = project.visual;
   const socialVisual = image?.kind === 'concept' ? undefined : image;
-  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=positioning-20261230`;
+  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=employer-20261230`;
   const shot = project.cardScreenshot;
   const visual = `<figure class="preview-visual"><a href="${escape(asset(shot))}" target="_blank" rel="noopener noreferrer"><img src="${escape(asset(shot))}" alt="${escape(shot.alt[lang])}" width="${shot.width}" height="${shot.height}" fetchpriority="high"></a><figcaption>${escape(project.cardFocus[lang])}</figcaption></figure>`;
   const gallery = project.gallery ? `<section class="preview-gallery" aria-label="${escape(l.gallery)}">${project.gallery.map(image => `<figure><img src="${escape(asset(image))}" alt="${escape(image.alt[lang])}" width="${image.width}" height="${image.height}" loading="lazy"><figcaption>${escape(image.caption[lang])}</figcaption></figure>`).join('')}</section>` : '';

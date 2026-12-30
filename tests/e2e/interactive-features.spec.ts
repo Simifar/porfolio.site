@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('hardware explorer shows truthful component descriptions and is usable on phone', async ({ page }) => {
   await page.goto('/?lang=en');
+  await page.locator('#technical-proof > summary').click();
   const explorer = page.getByRole('region', {name:'Interactive PC explorer'});
   await explorer.getByRole('button',{name:'Power supply',exact:true}).click();
   await expect(explorer.locator('#pc-explorer-detail')).toContainText('Repaired power supplies');
@@ -9,6 +10,7 @@ test('hardware explorer shows truthful component descriptions and is usable on p
   await expect(explorer.locator('#pc-explorer-detail')).toContainText('50+');
   await page.setViewportSize({width:320,height:680});
   await page.reload();
+  await page.locator('#technical-proof > summary').click();
   await expect(explorer.locator('.pc-diagram')).toBeHidden();
   const mobile = explorer.getByRole('button',{name:'Explore my hardware experience'});
   await mobile.click();
@@ -18,20 +20,22 @@ test('hardware explorer shows truthful component descriptions and is usable on p
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });
 
-test('webinar workflow works with four stage controls and includes a real career timeline', async ({page}) => {
-  await page.goto('/?lang=ru');
+test('webinar workflow link opens the technical case and preserves all four stage controls', async ({page}) => {
+  await page.goto('/?lang=ru#/?section=webinar-workflow');
+  await expect(page.locator('#technical-proof')).toHaveAttribute('open','');
   const workflow=page.locator('#webinar-workflow');
   await workflow.getByRole('button',{name:/Выдача записи/}).click();
   await expect(workflow.locator('#webinar-workflow-detail')).toContainText('Яндекс.Диск');
   await workflow.getByRole('button',{name:/Резервирование/}).click();
   await expect(workflow.locator('#webinar-workflow-detail')).toContainText('FastStone Capture');
-  await expect(page.locator('#career-timeline')).toContainText('Октябрь 2024');
-  await expect(page.locator('#career-timeline')).toContainText('6 месяцев');
-  await expect(page.locator('#career-timeline').getByRole('link',{name:'CortexMap'})).toHaveAttribute('href',/#\/work\/cortexmap/);
+  await expect(page.locator('#experience')).toContainText('С октября 2024');
+  await expect(page.locator('#experience')).toContainText('6 месяцев');
+  await expect(page.locator('#career-timeline')).toHaveCount(0);
 });
 
 test('all three private-safe product demo models can be interacted with', async ({page}) => {
   await page.goto('/?lang=en');
+  await page.locator('.hire-demos > summary').click();
   const gallery=page.locator('#project-demos');
   let demo=gallery.getByRole('region',{name:'TaskFocus — interactive demo'});
   await demo.getByRole('button',{name:'Review the project brief'}).click();

@@ -41,7 +41,6 @@ export default function CommandMenu() {
       { id: 'work', group: 'navigate', label: t.nav.work, icon: ArrowUpRight, run: go('/?section=work') },
       { id: 'inventory', group: 'navigate', label: t.nav.about, icon: ArrowUpRight, run: go('/?section=inventory') },
       { id: 'workflow', group: 'navigate', label: lang === 'ru' ? 'Рабочий процесс вебинаров' : 'Webinar workflow', icon: ArrowUpRight, run: go('/?section=webinar-workflow') },
-      { id: 'timeline', group: 'navigate', label: lang === 'ru' ? 'Опыт и развитие' : 'Career timeline', icon: ArrowUpRight, run: go('/?section=career-timeline') },
       { id: 'demos', group: 'navigate', label: lang === 'ru' ? 'Интерактивные демо проектов' : 'Interactive product demos', icon: ArrowUpRight, run: go('/?section=project-demos') },
       { id: 'contact', group: 'navigate', label: t.nav.contact, icon: ArrowUpRight, run: go('/?section=contact') },
       ...projects.map<Command>(project => ({

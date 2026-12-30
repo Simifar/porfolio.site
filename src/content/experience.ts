@@ -68,8 +68,8 @@ export const experience: ExperienceEntry[] = [
     },
     outcomes: [
       {
-        en: 'Prepared 15 site UX audits — current problems, proposed changes and references — as the starting point for a presale conversation with a prospect.',
-        ru: 'Подготовил 15 UX-аудитов сайтов для первых обсуждений проектов с потенциальными клиентами. Описал проблемы и предложил решения.',
+        en: 'Prepared 10+ site UX audits — current problems, proposed changes and references — as the starting point for a presale conversation with a prospect.',
+        ru: 'Подготовил 10+ UX-аудитов сайтов для первых обсуждений проектов с потенциальными клиентами. Описал проблемы и предложил решения.',
       },
       {
         en: 'Created reusable audit and presale document templates.',

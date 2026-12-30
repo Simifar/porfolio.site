@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import "./apple-preview.css";
 import "./interactive-portfolio.css";
+import "./employer-portfolio.css";
 import App from "./App.tsx";
 
 // A note for whoever opens DevTools: often the same people who review code.
