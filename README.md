@@ -1,6 +1,6 @@
-# Egor Matafonov · IT support and PC hardware
+# Egor Matafonov · IT & Digital Projects
 
-Personal portfolio for my move into **IT Support & PC Hardware**. It brings together my vocational education, hands-on computer equipment experience, and software projects in one bilingual (English and Russian) site.
+Personal portfolio for opportunities in **IT, digital product support, analysis and operations**. It brings together my vocational education, hands-on computer equipment experience, product documentation, UX audits and software projects in one bilingual (English and Russian) site.
 
 **[Open the portfolio](https://simifar.github.io/porfolio.site/)** · [English](https://simifar.github.io/porfolio.site/) · [Русская версия](https://simifar.github.io/porfolio.site/?lang=ru)
 
@@ -15,7 +15,7 @@ The home page puts practical experience first. It includes an interactive PC ill
 - **Experience and education:** computer equipment work and my 2026 vocational qualification in Information Systems and Programming (09.02.07).
 - **Technical profile:** PC assembly and maintenance, power supply repairs and fan servicing, practical exposure to 1C databases and Windows Server; ongoing study of Windows, Linux (Debian) and virtualization.
 - **Software projects:** TaskFocus, MindTrack and CortexMap, with project pages in English and Russian.
-- **Contact:** email, LinkedIn, GitHub and Telegram, plus English and Russian PDF resumes. Seeking remote work or office / hybrid roles in Yekaterinburg.
+- **Contact:** email, LinkedIn, GitHub and Telegram, plus English and Russian PDF resumes. Remote work is my priority. I also consider office and hybrid roles in Yekaterinburg.
 
 The original social card can be rebuilt with `node scripts/generate-social-image.mjs`. The social image and resumes can be rebuilt with `node scripts/generate-portfolio-assets.mjs` after installing dependencies. The script uses the site's local fonts and shared experience / skills content. Review the resulting PDFs visually after content changes.
 

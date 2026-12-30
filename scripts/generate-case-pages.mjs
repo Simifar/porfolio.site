@@ -71,7 +71,7 @@ function renderCase(project, lang) {
   const description = project.description[lang];
   const image = project.visual;
   const socialVisual = image?.kind === 'concept' ? undefined : image;
-  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=engineering-1`;
+  const socialImage = socialVisual ? `${site}${(socialVisual.socialSrc ?? socialVisual.src).replace(/^\/+/, '')}` : `${site}og-image.png?v=positioning-20261230`;
   const shot = project.cardScreenshot;
   const visual = `<figure class="preview-visual"><a href="${escape(asset(shot))}" target="_blank" rel="noopener noreferrer"><img src="${escape(asset(shot))}" alt="${escape(shot.alt[lang])}" width="${shot.width}" height="${shot.height}" fetchpriority="high"></a><figcaption>${escape(project.cardFocus[lang])}</figcaption></figure>`;
   const gallery = project.gallery ? `<section class="preview-gallery" aria-label="${escape(l.gallery)}">${project.gallery.map(image => `<figure><img src="${escape(asset(image))}" alt="${escape(image.alt[lang])}" width="${image.width}" height="${image.height}" loading="lazy"><figcaption>${escape(image.caption[lang])}</figcaption></figure>`).join('')}</section>` : '';
@@ -100,7 +100,7 @@ function renderCase(project, lang) {
 <link rel="canonical" href="${caseUrl}"><link rel="alternate" hreflang="en" href="${enUrl}"><link rel="alternate" hreflang="ru" href="${ruUrl}"><link rel="alternate" hreflang="x-default" href="${enUrl}">
 <link rel="stylesheet" href="${base}case-preview.css"><link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
 <meta property="og:type" content="article"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${caseUrl}">
-<meta property="og:image" content="${socialImage}"><meta property="og:image:width" content="${socialVisual?.width ?? 1200}"><meta property="og:image:height" content="${socialVisual?.height ?? 630}"><meta property="og:image:alt" content="${escape(socialVisual?.alt[lang] ?? 'Egor Matafonov IT Support & PC Hardware portfolio')}"><meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
+<meta property="og:image" content="${socialImage}"><meta property="og:image:width" content="${socialVisual?.width ?? 1200}"><meta property="og:image:height" content="${socialVisual?.height ?? 630}"><meta property="og:image:alt" content="${escape(socialVisual?.alt[lang] ?? t.metadata.socialImageAlt)}"><meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${socialImage}">
 <script>try{document.documentElement.className=(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'dark':'light'}catch{}</script>
 </head><body>

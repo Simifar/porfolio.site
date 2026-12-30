@@ -21,7 +21,7 @@ try {
     h1 { font-size:78px; letter-spacing:-.05em; margin:0 0 15px; line-height:1.04; font-weight:600 }
     p { margin:0; color:#1b52bc; font-size:34px; font-weight:500; letter-spacing:-.03em }
     footer { border-top:1px solid #c8d4e5; display:flex; justify-content:space-between; padding-top:31px; color:#40516a }
-    </style><main><div><h1>Egor Matafonov</h1><p>IT Support &amp; PC Hardware</p></div><img src="${figure}" alt=""></main>
+    </style><main><div><h1>Egor Matafonov</h1><p>IT &amp; Digital Projects</p></div><img src="${figure}" alt=""></main>
     <footer><span>50+ PCs assembled and rebuilt</span><span>Information systems &amp; programming · 2026</span></footer></html>`);
   await page.evaluate(async () => {
     await document.fonts.ready;

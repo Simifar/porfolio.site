@@ -28,7 +28,7 @@ test('home explains experience and projects, and case back returns to the projec
   await expect(page.locator('#experience')).toContainText('the roles and permissions guide was published on the O!task website');
   await expect(page.locator('#experience')).toContainText('as the starting point for a presale conversation');
   await expect(page.getByRole('heading', { name: /Yekaterinburg College of Economics and Technology/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Open to IT support roles' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Open to work and collaboration' })).toBeAttached();
   await expect(page.locator('#inventory')).toContainText('Currently learning');
   await page.locator('#site-nav').getByRole('link', { name: 'Experience' }).click();
   await expect(page).toHaveURL(/section=experience/);
@@ -92,7 +92,7 @@ test('language and theme persist across routes and reload; keyboard skip link wo
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.locator('html')).toHaveClass(/light/);
   await expect(page.getByRole('heading', { name: 'Информационные системы и программирование' })).toBeAttached();
-  await expect(page.getByRole('heading', { name: 'Ищу работу в техподдержке' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Открыт к работе и сотрудничеству' })).toBeAttached();
   await page.goto('/#/work/mindtrack');
   await expect(page.getByRole('heading', { name: 'Решения проекта' })).toBeVisible();
   await page.reload();
@@ -104,7 +104,7 @@ test('language and theme persist across routes and reload; keyboard skip link wo
 test('?lang= in the URL opens that language, wins over the saved one, and follows the toggle', async ({ page }) => {
   await page.goto('/?lang=ru');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.getByRole('heading', { name: 'Ищу работу в техподдержке' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: 'Открыт к работе и сотрудничеству' })).toBeAttached();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://simifar.github.io/porfolio.site/?lang=ru');
   await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute('href', 'https://simifar.github.io/porfolio.site/?lang=ru');
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href', 'https://simifar.github.io/porfolio.site/');
@@ -214,7 +214,7 @@ test('every case renders on desktop and phone in both languages and themes', asy
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('html')).toHaveClass(new RegExp(theme));
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(lang === 'en' ? 'Egor Matafonov' : 'Егор Матафонов');
-        await expect(page.locator('.hero-identity')).toContainText(lang === 'en' ? 'IT Support & PC Hardware' : 'обслуживание ПК');
+        await expect(page.locator('.hero-identity')).toContainText(lang === 'en' ? 'IT & Digital Projects' : 'IT и цифровые проекты');
         await expectNoHorizontalScroll(page);
         for (const slug of slugs) {
           await page.goto(`/#/work/${slug}`);
@@ -273,7 +273,7 @@ test('product cases show the same problem-to-lessons sections in the SPA and sta
 });
 
 test('every case ends with an email-first CTA before the next project, in the SPA and static pages', async ({ page, request }) => {
-  const cta = { en: 'Open to IT support roles', ru: 'Ищу работу в техподдержке' };
+  const cta = { en: 'Open to work and collaboration', ru: 'Открыт к работе и сотрудничеству' };
   const linkedin = 'https://www.linkedin.com/in/egor-matafonov-764620300/?locale=en-US';
   for (const slug of slugs) {
     for (const lang of ['en', 'ru'] as const) {
@@ -493,4 +493,21 @@ test('screenshots reveal when the reader scrolls back up to them', async ({ page
   await frame.evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY + 160, behavior: 'instant' }));
   await expect(frame).toHaveAttribute('data-revealed', '');
   await expect.poll(() => frame.evaluate(element => getComputedStyle(element).opacity)).toBe('1');
+});
+
+
+test('home positioning is broad and consistent in both languages and static search metadata', async ({ page, request }) => {
+  const expected = { en: { headline: 'IT & Digital Projects', contact: 'Open to work and collaboration', priority: 'Remote work is my priority' }, ru: { headline: 'IT и цифровые проекты', contact: 'Открыт к работе и сотрудничеству', priority: 'В приоритете удалённый формат' } };
+  for (const lang of ['en', 'ru'] as const) {
+    const e = expected[lang];
+    await page.goto(`/?lang=${lang}`);
+    await expect(page.locator('.hero-identity')).toContainText(e.headline);
+    await expect(page.getByRole('heading', { name: e.contact })).toBeVisible();
+    await expect(page.locator('#contact')).toContainText(e.priority);
+    await expect(page).toHaveTitle(new RegExp(e.headline));
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /ищу работу в техподдержке|Seeking IT support/i);
+  }
+  const html = await (await request.get('/')).text();
+  expect(html).toContain('IT &amp; Digital Projects');
+  expect(html).not.toContain('Seeking IT support and PC hardware roles');
 });

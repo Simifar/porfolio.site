@@ -122,11 +122,11 @@ export interface Content {
 
 export const en: Content = {
   metadata: {
-    title: 'Egor Matafonov | IT Support & PC Hardware',
-    description: 'Egor Matafonov, IT Support & PC Hardware. Information systems and programming graduate with hands-on PC assembly and equipment inventory experience.',
+    title: 'Egor Matafonov | IT & Digital Projects',
+    description: 'Egor Matafonov: IT, digital projects, product documentation and research. Hands-on experience with computer equipment, B2B SaaS and UX audits. Open to remote opportunities.',
     projectTitleSuffix: 'Project case by Egor Matafonov',
     projectOverviewSuffix: 'Project overview by Egor Matafonov',
-    socialImageAlt: 'Egor Matafonov. IT support and PC hardware. 50+ PCs assembled and rebuilt. Information systems and programming graduate, 2026.',
+    socialImageAlt: 'Egor Matafonov. IT and digital projects. 50+ PCs assembled and rebuilt. Information systems and programming graduate, 2026.',
   },
   nav: {
     brand: 'Egor Matafonov',
@@ -137,7 +137,7 @@ export const en: Content = {
   hero: {
     available: 'Open to work',
     location: 'Yekaterinburg or remote',
-    headline: 'IT Support & PC Hardware',
+    headline: 'IT & Digital Projects',
     intro: 'I assembled and rebuilt ',
     proof: 'more than 50 computers',
     supporting: ' at Potencial Training Center. I serviced classroom PCs and kept track of equipment.',
@@ -187,9 +187,9 @@ export const en: Content = {
     ],
   },
   contact: {
-    title: 'Open to IT support roles',
-    subtitle: 'I am a 2026 graduate in information systems and programming with hands-on computer equipment experience. Email is the easiest way to reach me; more background is on LinkedIn.',
-    workFormat: 'Seeking remote work, or office / hybrid roles in Yekaterinburg.',
+    title: 'Open to work and collaboration',
+    subtitle: 'I am interested in work in IT, digital product support, analysis and operations.',
+    workFormat: 'Remote work is my priority. I also consider office and hybrid roles in Yekaterinburg.',
     resumeBtn: 'Download resume · PDF',
     emailBtn: 'Send email',
     linkedinBtn: 'View LinkedIn',
@@ -266,8 +266,8 @@ export const en: Content = {
     liveSite: 'Open product',
     liveCatalog: 'Open catalog',
     shareLink: 'Shareable page',
-    ctaTitle: 'Open to IT support roles',
-    ctaText: 'I am looking for opportunities in IT support and PC hardware. Email is the easiest way to reach me; my LinkedIn has more background.',
+    ctaTitle: 'Open to work and collaboration',
+    ctaText: 'I am interested in work in IT, digital product support, analysis and operations. Remote work is my priority.',
     nextProject: 'Next project',
   },
   notFound: { title: '404', text: 'This page does not exist.', btn: 'Back to portfolio' },
@@ -275,11 +275,11 @@ export const en: Content = {
 
 export const ru: Content = {
   metadata: {
-    title: 'Егор Матафонов | техническая поддержка и оборудование',
-    description: 'Егор Матафонов: ищу работу в техподдержке. Окончил колледж по специальности «Информационные системы и программирование». Собрал и пересобрал более 50 компьютеров.',
+    title: 'Егор Матафонов | IT и цифровые проекты',
+    description: 'Егор Матафонов: IT, цифровые проекты, продуктовая документация и исследования. Опыт работы с компьютерной техникой, B2B SaaS и UX-аудитами. Открыт к удалённой работе.',
     projectTitleSuffix: 'Кейс проекта Егора Матафонова',
     projectOverviewSuffix: 'Обзор проекта Егора Матафонова',
-    socialImageAlt: 'Егор Матафонов. Техническая поддержка и компьютерное оборудование. Собрал и пересобрал более 50 ПК. ЕЭТК, информационные системы и программирование, выпуск 2026 года.',
+    socialImageAlt: 'Егор Матафонов. IT и цифровые проекты. Собрал и пересобрал более 50 ПК. ЕЭТК, информационные системы и программирование, выпуск 2026 года.',
   },
   nav: {
     brand: 'Егор Матафонов',
@@ -288,9 +288,9 @@ export const ru: Content = {
     siteHome: 'Егор Матафонов, главная', socialLinks: 'Ссылки на профили', skipToContent: 'Перейти к содержимому', menu: 'Меню',
   },
   hero: {
-    available: 'Ищу работу',
+    available: 'Открыт к работе',
     location: 'Екатеринбург и удалённо',
-    headline: 'Техническая поддержка и обслуживание ПК',
+    headline: 'IT и цифровые проекты',
     intro: 'Собрал и пересобрал ',
     proof: 'более 50 компьютеров',
     supporting: ' в учебном центре «Потенциал». Обслуживал технику в аудиториях и вёл её учёт.',
@@ -340,9 +340,9 @@ export const ru: Content = {
     ],
   },
   contact: {
-    title: 'Ищу работу в техподдержке',
-    subtitle: 'Рассматриваю работу в технической поддержке и с компьютерной техникой. Напишите мне на почту; подробнее об опыте — в LinkedIn.',
-    workFormat: 'Рассматриваю удалённую работу, а также офисный или гибридный формат в Екатеринбурге.',
+    title: 'Открыт к работе и сотрудничеству',
+    subtitle: 'Рассматриваю задачи в IT, сопровождении цифровых продуктов, аналитике и операционной работе.',
+    workFormat: 'В приоритете удалённый формат. Также рассматриваю офисный и гибридный формат в Екатеринбурге.',
     resumeBtn: 'Скачать резюме · PDF',
     emailBtn: 'Написать',
     linkedinBtn: 'Открыть LinkedIn',
@@ -419,8 +419,8 @@ export const ru: Content = {
     liveSite: 'Открыть приложение',
     liveCatalog: 'Открыть каталог',
     shareLink: 'Открыть отдельную страницу',
-    ctaTitle: 'Ищу работу в техподдержке',
-    ctaText: 'Рассматриваю работу в технической поддержке и с компьютерной техникой. Напишите мне на почту; подробнее об опыте — в LinkedIn.',
+    ctaTitle: 'Открыт к работе и сотрудничеству',
+    ctaText: 'Рассматриваю задачи в IT, сопровождении цифровых продуктов, аналитике и операционной работе. В приоритете удалённый формат.',
     nextProject: 'Следующий проект',
   },
   notFound: { title: '404', text: 'Такой страницы нет.', btn: 'На главную' },
